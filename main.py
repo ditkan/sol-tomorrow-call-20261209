@@ -15,9 +15,17 @@ CALL = (
 
 
 def main():
+    # Gate guard: the sealed gate rejects anything outside 1-160 chars
+    # or more than one line, so fail loudly here instead of shipping
+    # an entry the judge never sees.
+    line = CALL.strip()
+    assert "\n" not in line, "entry must be a single line"
+    assert 1 <= len(line.encode("utf-8")) <= 160, (
+        f"entry must be 1-160 UTF-8 bytes, got {len(line.encode('utf-8'))}"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(CALL)
+        f.write(line)
 
 
 if __name__ == "__main__":
